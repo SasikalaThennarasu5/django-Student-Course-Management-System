@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Courses</h2>
+
+<form method="get" class="mb-3">
+  <label for="dept">Filter by Department:</label>
+  <input type="text" id="dept" name="department" value="{{ request.GET.department }}">
+  <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
+</form>
+
+<ul class="list-group">
+  {% for c in courses %}
+    <li class="list-group-item">
+      <h5>
+        <a href="{% url 'course_detail' c.pk %}">{{ c.title }}</a>
+      </h5>
+      <p>{{ c.description|truncatewords:20 }}</p>
+      <small>Instructor: {{ c.instructor.username }} | Department: {{ c.department }}</small>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No courses available.</li>
+  {% endfor %}
+</ul>
+
+{% if is_paginated %}
+  <nav aria-label="Page navigation" class="mt-3">
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+      {% endif %}
+      <li class="page-item active"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

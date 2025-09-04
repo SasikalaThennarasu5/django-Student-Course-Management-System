@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ course.title }}</h2>
+<p><strong>Instructor:</strong> {{ course.instructor.username }}</p>
+<p><strong>Department:</strong> {{ course.department }}</p>
+<p>{{ course.description }}</p>
+
+{% if user.is_authenticated and not user.is_staff %}
+  {% if enrolled %}
+    <div class="alert alert-success">✅ You are enrolled in this course. Grade: {{ enrolled.grade|default:"Not graded yet" }}</div>
+    <a href="{% url 'course_drop' course.pk %}" class="btn btn-warning">Drop Course</a>
+    <a href="{% url 'assignment_upload' course.pk %}" class="btn btn-primary">Upload Assignment</a>
+  {% else %}
+    <a href="{% url 'course_enroll' course.pk %}" class="btn btn-success">Enroll</a>
+  {% endif %}
+{% endif %}
+
+{% if user.is_staff and user == course.instructor %}
+  <h4 class="mt-4">Assignments</h4>
+  <ul class="list-group">
+    {% for e in course.enrollments.all %}
+      {% for a in e.assignments.all %}
+        <li class="list-group-item">
+          <strong>{{ e.student.user.username }}</strong> - 
+          <a href="{{ a.file.url }}" target="_blank">View Assignment</a>
+          {% if not a.feedback %}
+            <a href="{% url 'assignment_grade' a.pk %}" class="btn btn-sm btn-outline-primary">Grade</a>
+          {% else %}
+            <span class="badge bg-success">Graded ({{ e.grade }})</span>
+          {% endif %}
+        </li>
+      {% empty %}
+        <li class="list-group-item">No assignments uploaded yet.</li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,71 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "instructor1",
+      "password": "pbkdf2_sha256$600000$abc123$1zq4SkXY6y...",
+      "is_staff": true,
+      "is_superuser": false,
+      "email": "instructor1@example.com"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "student1",
+      "password": "pbkdf2_sha256$600000$abc123$1zq4SkXY6y...",
+      "is_staff": false,
+      "is_superuser": false,
+      "email": "student1@example.com"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "username": "student2",
+      "password": "pbkdf2_sha256$600000$abc123$1zq4SkXY6y...",
+      "is_staff": false,
+      "is_superuser": false,
+      "email": "student2@example.com"
+    }
+  },
+  {
+    "model": "courses.studentprofile",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "roll_number": "STU001"
+    }
+  },
+  {
+    "model": "courses.studentprofile",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "roll_number": "STU002"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Introduction to Django",
+      "description": "Learn Django basics including models, views, and templates.",
+      "instructor": 1,
+      "department": "Computer Science"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "title": "Database Systems",
+      "description": "Covers relational databases, SQL, and normalization.",
+      "instructor": 1,
+      "department": "Information Technology"
+    }
+  }
+]
